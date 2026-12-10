@@ -403,35 +403,6 @@
     line-height: 1.6;
   }
 
-  .access-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--navy);
-    border-radius: 8px;
-    padding: 10px 16px;
-    margin-bottom: 20px;
-  }
-  .access-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--amber-light);
-    animation: pulse 1.5s infinite;
-    flex-shrink: 0;
-  }
-  @keyframes pulse {
-    0%,100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-  .access-text { font-size: 12px; color: rgba(255,255,255,0.8); }
-  .access-count {
-    font-weight: 700;
-    color: var(--amber-light);
-    margin-left: auto;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
   .footer {
     text-align: center;
     padding: 20px;
@@ -455,12 +426,6 @@
 
   <div class="disclaimer">
     ※ 国税庁「家事関連費（所得税法施行令第96条）」をもとにした目安の試算です。実際の節税額は申告状況・個人の事情により異なります。税務上の最終判断は税理士にご確認ください。
-  </div>
-
-  <div class="access-bar">
-    <div class="access-dot"></div>
-    <div class="access-text">今日このシミュレーターを試した人</div>
-    <div class="access-count" id="accessCount">—</div>
   </div>
 
   <!-- STEP 1 -->
@@ -837,17 +802,6 @@
     localStorage.setItem('calc_count', c);
   }
 
-  function initCounter() {
-    let count = parseInt(localStorage.getItem('sim_count') || '0');
-    if (!sessionStorage.getItem('sim_counted')) {
-      count++;
-      localStorage.setItem('sim_count', count);
-      sessionStorage.setItem('sim_counted', '1');
-    }
-    document.getElementById('accessCount').textContent = (count + 47) + '人';
-  }
-
-  initCounter();
 </script>
 </body>
 </html>
